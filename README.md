@@ -5,6 +5,8 @@
 A small calendar for the macOS menu bar: whether you have meetings left today, when the
 next one starts, and a month to check dates. It belongs to the georg family.
 
+<p align="center"><img src="docs/assets/screenshot.png" width="364" alt="The Georg mcal window in dark mode: December 2026 with marks on the days that have meetings, two meetings today, one with a Join button, and Open Calendar at the bottom"></p>
+
 - **The icon tells you.** A plain calendar means the day is clear; with a clock, there are
   meetings left. It turns amber with the minutes to go when one is close, and red when it
   starts.
@@ -59,8 +61,8 @@ rebuild. A `make release` build keeps them.
 ## The icon does not appear
 
 It starts beside the system icons. If an app that hides menu bar items (Hidden Bar,
-Bartender, Ice) folds it away, expand that app and drag the icon with `⌘` to the visible side. Opening Georg mcal again from Finder or
-Spotlight always shows its window.
+Bartender, Ice) folds it away, expand that app and drag the icon with `⌘` to the visible
+side. Opening Georg mcal again from Finder or Spotlight always shows its window.
 
 ## Documentation
 
