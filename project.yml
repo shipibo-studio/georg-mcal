@@ -1,0 +1,85 @@
+name: GeorgMcal
+
+options:
+  bundleIdPrefix: cc.dasgeorg
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: en
+  knownRegions: [en, es, pt]
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Apple silicon only: a second architecture would double the executable.
+    ARCHS: arm64
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    DEAD_CODE_STRIPPING: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  configs:
+    Release:
+      # Nothing here is hot enough to trade size for speed.
+      SWIFT_OPTIMIZATION_LEVEL: "-Osize"
+      # Strips the symbols, about a third of the executable. They stay in the .dSYM.
+      DEPLOYMENT_POSTPROCESSING: YES
+
+targets:
+  GeorgMcal:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        # Never change it: macOS ties the calendar permission, the login item and the
+        # settings to it.
+        PRODUCT_BUNDLE_IDENTIFIER: cc.dasgeorg.mcal
+        # The file name is what Finder and Login Items show. The target, the scheme and
+        # the module cannot carry the space and stay GeorgMcal.
+        PRODUCT_NAME: Georg mcal
+        PRODUCT_MODULE_NAME: GeorgMcal
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: Support/GeorgMcal.entitlements
+    scheme:
+      testTargets:
+        - GeorgMcalTests
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleName: Georg mcal
+        CFBundleDisplayName: Georg mcal
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSApplicationCategoryType: public.app-category.productivity
+        # Menu bar only: no Dock icon, no main menu.
+        LSUIElement: true
+        # Translated in Resources/InfoPlist.xcstrings.
+        NSCalendarsFullAccessUsageDescription: Georg mcal shows today's meetings and marks the days that have them. It only reads your calendars, and nothing leaves this Mac.
+        NSAppleEventsUsageDescription: Georg mcal opens Calendar on the day you click. Without this permission, Calendar opens on the day it was last showing.
+
+  # Compiles the sources straight into the bundle instead of hosting the app, so the
+  # tests run without a menu bar item or a calendar permission prompt.
+  GeorgMcalTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+      - path: Sources/Models
+      - path: Sources/Services
+      - path: Sources/Design
+      - path: Sources/StatusBar/StatusIcon.swift
+      - path: Sources/Resources/Fonts
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: cc.dasgeorg.mcal.tests
+        GENERATE_INFOPLIST_FILE: YES

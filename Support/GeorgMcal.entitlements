@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Sandboxed, and without any network entitlement: what the app reads from the
+	     calendar has no way off the machine. Do not add one. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.personal-information.calendars</key>
+	<true/>
+	<!-- Opens Calendar on a day. Limited to its interface: this group cannot read or
+	     change events. -->
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+	<key>com.apple.security.scripting-targets</key>
+	<dict>
+		<key>com.apple.iCal</key>
+		<array>
+			<string>com.apple.iCal.UI</string>
+		</array>
+	</dict>
+	<!-- The theme and accent the whole georg family shares. -->
+	<key>com.apple.security.temporary-exception.shared-preference.read-only</key>
+	<array>
+		<string>cc.dasgeorg.shared</string>
+	</array>
+</dict>
+</plist>

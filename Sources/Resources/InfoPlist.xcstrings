@@ -1,0 +1,76 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Georg mcal"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Georg mcal"
+          }
+        }
+      }
+    },
+    "NSAppleEventsUsageDescription" : {
+      "comment" : "Privacy - AppleEvents Sending Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Georg mcal opens Calendar on the day you click. Without this permission, Calendar opens on the day it was last showing."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Georg mcal abre Calendario en el día en que haces clic. Sin este permiso, Calendario se abre en el último día que mostraba."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Georg mcal abre o Calendário no dia em que você clica. Sem esta permissão, o Calendário abre no último dia que mostrava."
+          }
+        }
+      }
+    },
+    "NSCalendarsFullAccessUsageDescription" : {
+      "comment" : "Privacy - Calendars Full Access Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Georg mcal shows today's meetings and marks the days that have them. It only reads your calendars, and nothing leaves this Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Georg mcal muestra las reuniones de hoy y marca los días que tienen alguna. Solo lee tus calendarios y nada sale de este Mac."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Georg mcal mostra as reuniões de hoje e marca os dias que têm alguma. Ele só lê seus calendários e nada sai deste Mac."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
