@@ -6,15 +6,29 @@ import SwiftUI
 final class StatusItemController: NSObject, NSPopoverDelegate {
 
     private let model: AgendaModel
-    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+    private let item: NSStatusItem
     private var popover: NSPopover?
     private var fallbackAnchor: NSWindow?
 
+    /// Names the key AppKit keeps the item's place under.
+    private static let autosaveName = "main"
+
+    /// Where the item goes the first time, in points from the right end of the menu bar:
+    /// beside the system's own icons.
+    private static let firstPosition = 230.0
+
     init(model: AgendaModel) {
         self.model = model
+        // Without a place of its own, a new item goes to the far left, which is behind the
+        // notch or folded away by an app that hides menu bar items: the app looks like it
+        // did not open. Registered, not set, so the place the reader gives it with ⌘-drag
+        // always wins.
+        UserDefaults.standard.register(
+            defaults: ["NSStatusItem Preferred Position \(Self.autosaveName)": Self.firstPosition]
+        )
+        item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         super.init()
-        // Keeps the place the reader gives it with ⌘-drag.
-        item.autosaveName = "main"
+        item.autosaveName = Self.autosaveName
         item.button?.target = self
         item.button?.action = #selector(clicked)
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])

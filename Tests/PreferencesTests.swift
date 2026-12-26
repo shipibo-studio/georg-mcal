@@ -4,7 +4,7 @@ import Testing
 struct PreferencesTests {
 
     private func scratch(_ body: (UserDefaults) -> Void) {
-        let name = "cc.dasgeorg.mcal.tests.\(UUID().uuidString)"
+        let name = "cc.dasgeorg.calendar.tests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!
         defer { defaults.removePersistentDomain(forName: name) }
         body(defaults)

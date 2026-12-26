@@ -22,7 +22,9 @@ First release.
   opens Calendar there.
 - **Options in a native menu:** how early to highlight, which calendars to show, and open
   at login.
-- English, Spanish and Portuguese, and the theme and accent of the georg family.
+- **Light and dark**, following the system or the theme chosen in another georg app, with
+  the family's accent.
+- English, Spanish and Portuguese.
 
 [Unreleased]: https://github.com/shipibo-studio/georg-mcal/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/shipibo-studio/georg-mcal/releases/tag/v0.1.0

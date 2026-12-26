@@ -40,13 +40,18 @@ targets:
       base:
         # Never change it: macOS ties the calendar permission, the login item and the
         # settings to it.
-        PRODUCT_BUNDLE_IDENTIFIER: cc.dasgeorg.mcal
+        PRODUCT_BUNDLE_IDENTIFIER: cc.dasgeorg.calendar
         # The file name is what Finder and Login Items show. The target, the scheme and
         # the module cannot carry the space and stay GeorgMcal.
         PRODUCT_NAME: Georg mcal
         PRODUCT_MODULE_NAME: GeorgMcal
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_ENTITLEMENTS: Support/GeorgMcal.entitlements
+      configs:
+        Debug:
+          # An identity of its own, so that trying things out never touches the
+          # permissions or the menu bar place of the installed app.
+          PRODUCT_BUNDLE_IDENTIFIER: cc.dasgeorg.calendar.debug
     scheme:
       testTargets:
         - GeorgMcalTests
@@ -81,5 +86,5 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: cc.dasgeorg.mcal.tests
+        PRODUCT_BUNDLE_IDENTIFIER: cc.dasgeorg.calendar.tests
         GENERATE_INFOPLIST_FILE: YES

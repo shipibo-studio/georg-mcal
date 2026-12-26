@@ -11,7 +11,7 @@ enum CalendarApp {
 
     static let bundleIdentifier = "com.apple.iCal"
 
-    private static let log = Logger(subsystem: "cc.dasgeorg.mcal", category: "calendar-app")
+    private static let log = Logger(subsystem: "cc.dasgeorg.calendar", category: "calendar-app")
 
     /// Long enough to read and answer the permission prompt, which blocks the reply.
     private static let replyTimeout: TimeInterval = 60

@@ -48,7 +48,7 @@ struct AppMenu {
             do {
                 if isOn { try SMAppService.mainApp.unregister() } else { try SMAppService.mainApp.register() }
             } catch {
-                Logger(subsystem: "cc.dasgeorg.mcal", category: "login-item")
+                Logger(subsystem: "cc.dasgeorg.calendar", category: "login-item")
                     .error("Could not change the login item: \(error.localizedDescription, privacy: .public)")
                 NSSound.beep()
             }

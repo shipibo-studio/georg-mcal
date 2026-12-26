@@ -44,7 +44,7 @@ final class GeorgMcalApp: NSObject, NSApplicationDelegate {
     static func registerFonts() {
         let missing = GeorgFonts.register()
         guard !missing.isEmpty else { return }
-        Logger(subsystem: "cc.dasgeorg.mcal", category: "fonts")
+        Logger(subsystem: "cc.dasgeorg.calendar", category: "fonts")
             .error("Could not register bundled fonts: \(missing.joined(separator: ", "), privacy: .public)")
         assertionFailure("Missing bundled fonts: \(missing)")
     }

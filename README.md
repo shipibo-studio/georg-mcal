@@ -19,7 +19,7 @@ A meeting is a timed event that is neither cancelled nor declined by you. All-da
 are left out.
 
 About 1 MB on disk and 12 MB of memory until you first open it. It never polls: macOS says
-when the calendar changes. English, Spanish and Portuguese.
+when the calendar changes. Light and dark. English, Spanish and Portuguese.
 
 ## Privacy
 
@@ -58,8 +58,8 @@ rebuild. A `make release` build keeps them.
 
 ## The icon does not appear
 
-An app that hides menu bar items (Hidden Bar, Bartender, Ice) folds new ones away. Expand
-it and drag the icon with `⌘` to the visible side. Opening Georg mcal again from Finder or
+It starts beside the system icons. If an app that hides menu bar items (Hidden Bar,
+Bartender, Ice) folds it away, expand that app and drag the icon with `⌘` to the visible side. Opening Georg mcal again from Finder or
 Spotlight always shows its window.
 
 ## Documentation

@@ -10,11 +10,13 @@ colour when one is close, today's meetings, and a month whose days open Calendar
 minimal take on [Dato](https://sindresorhus.com/dato), which is design reference only.
 
 - **Name:** Georg mcal, lowercase descriptor, as every family product.
-- **Bundle id:** `cc.dasgeorg.mcal`. Never change it: macOS ties the calendar permission,
-  the login item and the settings to it. **App file:** `Georg mcal.app`. **Target, scheme
+- **Bundle id:** `cc.dasgeorg.calendar`, not `.mcal`: that one was tied to another app's menu
+  bar permission before the first release (see Build and test). Never change it again:
+  macOS ties the calendar permission, the login item and the settings to it. **App file:** `Georg mcal.app`. **Target, scheme
   and module:** `GeorgMcal`.
-- **Status:** released (0.1.0). Distributed as a disk image signed with the Developer ID of
-  team `34BRMF8X9A`, notarized and stapled (`make release`). Everyday builds are ad-hoc.
+- **Status:** released (0.1.0). `make release` builds the disk image (Developer ID of team
+  `34BRMF8X9A`, notarized and stapled); publishing it is a separate step that needs the
+  user's explicit go-ahead. Everyday builds are ad-hoc.
 - **Public repository (MIT).** Everything committed here is public: no secrets, no personal
   data or real meetings, no local paths, and nothing copied from the family's private
   repositories beyond the design tokens and the icon. Local notes go in `rscs/`, which git
@@ -39,9 +41,20 @@ make build | make test | make run
 make demo                 # debug build with invented meetings, no permissions
 ```
 
-A debug build with `--demo --snapshots` renders the popover (light and dark) and the menu
-bar images to PNG in the app's container and prints the folder. Look at them after any
-visual change.
+After any visual change, render the popover (light and dark) and the menu bar images to PNG
+and look at them. The folder is printed to the file:
+
+```sh
+make build CONFIG=Debug
+rm -f /tmp/mcal-snapshots.txt && open -n -W --stdout /tmp/mcal-snapshots.txt \
+    "build/DerivedData/Build/Products/Debug/Georg mcal.app" --args --demo --snapshots
+```
+
+**Never run the executable inside the bundle directly: always use `open`.** macOS assigns a
+menu bar item to the app that started the process. Run from a terminal or an agent, it
+belongs to that app; if that one is not allowed in *System Settings → Menu Bar*, the icon is
+blocked, and it stays blocked for that bundle id however it is opened later. Debug builds
+have their own id (`cc.dasgeorg.calendar.debug`) to protect the real one.
 
 ## Performance rules
 
@@ -96,6 +109,8 @@ visual change.
 - **The popover has an anchor of its own when the icon is off screen.** Menu bar managers
   push new items thousands of points to the left, and a popover anchored there opened in
   the bottom corner of the screen.
+- **The icon asks for its first place** (`firstPosition`). macOS puts a new item at the far
+  left, where menu bar managers and the notch hide it.
 - **The timer runs on the wall clock** (`wallDeadline`), so a change that passes during
   sleep shows on wake.
 - **Days are calendar days, never 24 hours.** In Chile, one day a year starts at 01:00.
